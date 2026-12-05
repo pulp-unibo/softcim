@@ -1,0 +1,22 @@
+package:
+  name: softcim
+  authors:
+    - "Francesco Conti (f.conti@unibo.it)"
+
+dependencies: {}
+
+sources:
+  # Behavioural clock gate for simulation and lint. Implementation builds set the asic target and
+  # provide softcim_clk_gate as a wrapper of the technology's clock-gating standard cell.
+  - target: not(asic)
+    files:
+      - rtl/behav/softcim_clk_gate.sv
+  - rtl/softcim_wmem.sv
+  - rtl/softcim_u2s.sv
+  - rtl/softcim_mac.sv
+  - rtl/softcim_outpipe.sv
+  - rtl/softcim_tile.sv
+  # Testbench, selected with -t test
+  - target: test
+    files:
+      - tb/tb_softcim_tile.sv
